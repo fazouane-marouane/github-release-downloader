@@ -74,6 +74,7 @@ export class GitHub {
         if (
           !releaseInfo ||
           !releaseInfo.tag.name ||
+          !semver.coerce(releaseInfo.tag.name) ||
           !semver.gte(
             semver.coerce(releaseInfo.tag.name),
             semver.coerce(min_version)
